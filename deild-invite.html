@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>You're invited to a deild project</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#0369a1; --teal:#2D9D9E; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#020617; --card:#0f172a; --text:#f1f5f9; --muted:#94a3b8; --line:#1e293b; --brand:#38bdf8; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    main { max-width:480px; margin:0 auto; padding:32px 20px 48px; }
+    h1 { font-size:24px; margin:16px 0 6px; letter-spacing:-0.01em; }
+    p { margin:8px 0; color:var(--muted); font-size:15px; }
+    .brand { font-size:28px; font-weight:800; color:var(--teal); letter-spacing:-0.02em; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:18px; }
+    .card h2 { font-size:16px; margin:0 0 6px; color:var(--text); }
+    ol { margin:6px 0 0; padding-left:20px; color:var(--muted); font-size:15px; }
+    li { margin:4px 0; }
+    .btn { display:inline-block; margin-top:12px; padding:12px 18px; border-radius:12px; font-weight:700; font-size:15px; text-decoration:none; border:0; cursor:pointer; background:var(--brand); color:#fff; }
+    .btn.alt { background:transparent; color:var(--brand); border:1px solid var(--brand); }
+    .note { font-size:13px; }
+    #copied { display:none; color:var(--teal); font-weight:700; font-size:14px; margin-left:10px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">deild</div>
+  <h1>You've been invited to a deild project</h1>
+  <p>A partner wants to share a project ledger with you in the deild app.</p>
+
+  <div class="card">
+    <h2>Android</h2>
+    <ol>
+      <li>Install deild from Google Play.</li>
+      <li>Open deild, tap the gear, then open the <b>Partners</b> tab.</li>
+      <li>Under Partner Sync, tap <b>Scan Partner QR</b> and scan the QR code your partner is showing, or tap <b>Enter Code</b> and paste your invite.</li>
+    </ol>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.twinravensdigital.deild">Get deild on Google Play</a>
+    <p class="note" style="margin-top:12px">Already have deild? <button class="btn alt" id="copyBtn" type="button" style="margin:0 0 0 4px;padding:8px 12px;font-size:14px">Copy my invite</button><span id="copied">Copied</span></p>
+  </div>
+
+  <div class="card">
+    <h2>iPhone</h2>
+    <p>There is no iPhone app yet, but you can try deild in Safari:</p>
+    <ol>
+      <li>Open the web version below, tap Share, then <b>Add to Home Screen</b>.</li>
+      <li>Open it, tap the gear, then the <b>Partners</b> tab.</li>
+      <li>Tap <b>Enter Code</b> and paste your invite (use the button below to copy it).</li>
+    </ol>
+    <a class="btn" href="https://ericwoodliff54.github.io/deild/">Open deild in Safari</a>
+    <button class="btn alt" id="copyBtn2" type="button" style="margin-left:6px">Copy my invite</button>
+    <p class="note" style="margin-top:12px">The web version includes the 7-day free trial. Subscribing is only available in the Android app for now.</p>
+  </div>
+
+  <p class="note" style="margin-top:22px">The invite works once and expires 7 days after your partner created it. It stays in your browser: this page does not send it anywhere. Questions? contact@twinravensdigital.com</p>
+</main>
+<script>
+  (function () {
+    var raw = '';
+    try { raw = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (e) { raw = (location.hash || '').replace(/^#/, ''); }
+    var btns = [document.getElementById('copyBtn'), document.getElementById('copyBtn2')];
+    if (!/^(?:DEILD|BB)_INVITE:/i.test(raw)) { btns.forEach(function (b) { if (b) b.style.display = 'none'; }); return; }
+    btns.forEach(function (btn) { if (btn) btn.addEventListener('click', function () {
+      function done() { var c = document.getElementById('copied'); c.style.display = 'inline'; setTimeout(function () { c.style.display = 'none'; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(raw).then(done, function () { window.prompt('Copy your invite:', raw); });
+      else window.prompt('Copy your invite:', raw);
+    }); });
+  })();
+</script>
+</body>
+</html>
