@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.twinravensdigital.deild",
+      "sha256_cert_fingerprints": [
+        "88:A2:B0:FC:54:58:9E:5A:9B:A1:DC:E1:83:C9:DE:60:C2:24:15:1C:08:B0:38:B6:ED:7F:0C:5C:3F:59:0D:07"
+      ]
+    }
+  }
+]
