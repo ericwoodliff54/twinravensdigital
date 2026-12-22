@@ -10,7 +10,11 @@
   <link rel="canonical" href="https://twinravensdigital.com/kennari.html">
   <meta property="og:title" content="Kennari: Homework and Test Prep Help for Parents | Twin Ravens Digital">
   <meta property="og:description" content="Kennari turns workbook and textbook pages into a Parent Coach, flash cards, a study guide and a practice quiz, and marks finished homework. No accounts.">
-  <meta property="og:image" content="https://twinravensdigital.com/kennari_icon.png">
+  <meta property="og:image" content="https://twinravensdigital.com/kennari_share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://twinravensdigital.com/kennari.html">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f4fafa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,8 +53,8 @@
             <a href="support.html#kennari" class="px-6 py-3.5 rounded-xl bg-white border border-teal-200 hover:border-teal-400 text-teal-800 font-bold transition">Support</a>
           </div>
           <div class="store-row">
-            <a href="https://play.google.com/store/apps/details?id=com.twinravensdigital.kennari" target="_blank" rel="noopener" class="store-btn" aria-label="Get Kennari on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg><span><small>GET IT ON</small>Google Play</span></a>
-            <span class="store-btn store-soon" aria-label="Kennari on the Apple App Store is coming soon"><span><small>APPLE APP STORE</small>Coming soon</span></span>
+            <a id="play-link" href="https://play.google.com/store/apps/details?id=com.twinravensdigital.kennari" target="_blank" rel="noopener" class="store-btn" aria-label="Get Kennari on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+            <span id="apple-link" class="store-btn store-soon" aria-label="Kennari on the Apple App Store is coming soon"><span><small>APPLE APP STORE</small>Coming soon</span></span>
           </div>
           <p class="text-sm text-slate-500 mt-4">Free for 3 days from your first scan, then $3.99 a month or $29.99 a year. Cancel any time in Google Play.</p>
         </div>
@@ -162,5 +166,32 @@
       <p class="mt-2 max-w-3xl">Our apps are independent informational tools. Kennari's study packs and homework marks are AI-generated and can contain mistakes; check them against the page. Schooled's fish identification, care estimates and product ideas are AI-generated estimates, not veterinary advice. Rakka's product checks use openFDA enforcement reports, USDA-FSIS safety notices and manufacturer label declarations, and can be incomplete or out of date. Always read the printed package, and talk to your doctor about medical or allergy questions. Our apps do not provide medical advice. Not affiliated with the FDA, USDA or any trademark owners.</p>
     </div>
   </footer>
+  <script>
+    // When Apple approves Kennari, put its Apple ID number between the quotes (App Store Connect > Kennari > App Information > Apple ID).
+    // Example: var APPLE_ID = '1234567890';   The App Store button then turns on by itself.
+    var APPLE_ID = '';
+
+    (function () {
+      var play = document.getElementById('play-link'), apple = document.getElementById('apple-link');
+      // Links like kennari.html?from=tiktok tell Google Play where the visitor came from.
+      var m = /[?&]from=([a-z0-9_-]{1,30})/i.exec(location.search);
+      if (m && play) play.href += '&referrer=' + encodeURIComponent('utm_source=' + m[1].toLowerCase() + '&utm_medium=social');
+      if (/^\d+$/.test(APPLE_ID) && apple) {
+        var a = document.createElement('a');
+        a.className = 'store-btn';
+        a.href = 'https://apps.apple.com/app/id' + APPLE_ID;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Download Kennari on the Apple App Store');
+        a.innerHTML = '<span><small>DOWNLOAD ON THE</small>App Store</span>';
+        apple.replaceWith(a);
+        var b = document.querySelector('h1').previousElementSibling;
+        if (b) b.textContent = 'iPhone and Android \u2022 3-day free trial';
+        document.querySelectorAll('p').forEach(function (p) {
+          if (/Cancel any time in Google Play\.$/.test(p.textContent)) p.textContent = p.textContent.replace('in Google Play.', 'in your app store.');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
